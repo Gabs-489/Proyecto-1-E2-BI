@@ -11,10 +11,10 @@ app = FastAPI()
 #TO run app:  uvicorn main:app --reload
 
 class Input (BaseModel):
-    text: str
+    textos: str
 
 class TrainingInput(Input):
-    label: str
+    labels: str
 
 
 @app.post("/predict")
