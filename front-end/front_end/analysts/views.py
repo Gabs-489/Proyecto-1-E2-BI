@@ -17,7 +17,7 @@ def predict(request):
         form = PredictForm(request.POST, request.FILES)
         if form.is_valid():
             result = predict_opinion(
-                css_file=form.cleaned_data.get('css_file'),
+                csv_file=form.cleaned_data.get('csv_file'),
                 xlsx_file=form.cleaned_data.get('xlsx_file'),
                 text_input=form.cleaned_data.get('text_input')
             )
@@ -56,7 +56,7 @@ def retrain(request):
         form = PredictFormRe(request.POST, request.FILES)
         if form.is_valid():
             result = retrain_model(
-                css_file=form.cleaned_data.get('css_file'),
+                csv_file=form.cleaned_data.get('csv_file'),
                 xlsx_file=form.cleaned_data.get('xlsx_file')
             )
 

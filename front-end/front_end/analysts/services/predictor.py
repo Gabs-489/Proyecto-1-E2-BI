@@ -3,13 +3,13 @@ import requests
 
 BACKEND_URL = "http://127.0.0.1:8001/predict" 
 
-def predict_opinion(css_file=None, xlsx_file=None, text_input=None):
+def predict_opinion(csv_file=None, xlsx_file=None, text_input=None):
     try:
         if text_input:
             datos = generate_body_from_text(text_input)
 
-        elif css_file:
-            datos = generate_body_from_csv(css_file)
+        elif csv_file:
+            datos = generate_body_from_csv(csv_file)
 
         elif xlsx_file:
             datos = generate_body_from_xlsx(xlsx_file)

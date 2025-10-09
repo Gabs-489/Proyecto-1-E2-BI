@@ -48,21 +48,23 @@
         {% endif %}
 
         <div class="btn-group">
-        <button type="button" class="btn" onclick="showOption('css')">Agrega CSS</button>
+        <button type="button" class="btn" onclick="showOption('csv')">Agrega CSV</button>
         <button type="button" class="btn" onclick="showOption('xlsx')">Agrega XLSX</button>
         <button type="button" class="btn" onclick="showOption('text')">Ingresa Opinión</button>
         </div>
 
-        <div id="css-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
+        <div id="csv-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
             <label class="bold-label">Ingrese el archivo CSV:</label>
-            <label class="description-label">Importante: la columna se debe llamar textos.</label>
+            <label class="description-label">
+                <label class="bold-label description-label">Importante:</label> la columna se debe llamar <label class="bold-label description-label"> textos. </label></label>
 
-            <input type="file" name="csv_file" accept=".css"><br><br>
+            <input type="file" name="csv_file" accept=".csv"><br><br>
         </div>
 
         <div id="xlsx-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
             <label class="bold-label">Ingrese el archivo xlsx:</label>
-            <label class="description-label">Importante: la columna se debe llamar textos.</label>
+            <label class="description-label">
+                <label class="bold-label description-label">Importante:</label> la columna se debe llamar <label class="bold-label description-label">textos.</label></label>
             <input type="file" name="xlsx_file" accept=".xlsx"><br><br>
         </div>
 

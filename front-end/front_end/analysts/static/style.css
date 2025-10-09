@@ -86,3 +86,27 @@ body {
 .navbar-links a:hover {
     color: #e07e33;
 }
+
+.table {
+    border-color: #dee2e6;
+    border-width: 1px;
+}
+
+.table thead th {
+    font-weight: 600;
+    background-color: rgb(238, 238, 238);
+    padding: 5px;
+    border-bottom: 2px solid rgb(238, 238, 238);
+}
+
+.table-row:hover {
+    background-color: #e5e5e5 !important;
+    padding: 2px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+}
