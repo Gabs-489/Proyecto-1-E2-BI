@@ -8,17 +8,22 @@ from app import predict, retrain
 from app.predict import make_predictions
 from app.retrain import retrain_model
 from app.preprocesador import Preprocesador
-import joblib
+import pathlib
 import os
+
 app = FastAPI()
 #Install: pip install fastapi[all] uvicorn
 #TO run app:  uvicorn app.main:app --reload --port 8001
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo_proyecto.dill")
 
+temp = pathlib.PosixPath
+pathlib.PosixPath = pathlib.WindowsPath
+
 try:
     with open(MODEL_PATH, "rb") as f:
         model = dill.load(f)
+    pathlib.PosixPath = temp
 
 except FileNotFoundError:
     model = None
@@ -58,5 +63,6 @@ def predict(request: List[Input]):
 @app.post("/retrain")
 def retrain(instances: List[TrainingInput]):
     df = pd.DataFrame([i.model_dump() for i in instances])
+    print(df)
     retrain = retrain_model(df)
     return retrain

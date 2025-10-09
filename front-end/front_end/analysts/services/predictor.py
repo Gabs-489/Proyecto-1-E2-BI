@@ -42,36 +42,28 @@ def predict_opinion(csv_file=None, xlsx_file=None, text_input=None):
 
 
 def generate_body_from_text(text_input):
-    texts_list = [{"texto": line.strip()} for line in text_input.split('\n') if line.strip()]
+    texts_list = [{"textos": line.strip()} for line in text_input.split('\n') if line.strip()]
     
-    return {
-        "textos": texts_list
-    }
+    return texts_list
 
 
 def generate_body_from_csv(csv_file, text_column="textos"):
-
     df = pd.read_csv(csv_file)
     
     if text_column not in df.columns:
         raise ValueError(f"La columna '{text_column}' no existe en el CSV")
     
-    texts_list = [{"texto": str(text)} for text in df[text_column].fillna("")]
+    texts_list = [{"textos": str(text)} for text in df[text_column].fillna("")]
     
-    return {
-        "textos": texts_list
-    }
+    return texts_list
 
 
 def generate_body_from_xlsx(xlsx_file, text_column="textos", sheet_name=0):
-
     df = pd.read_excel(xlsx_file, sheet_name=sheet_name)
     
     if text_column not in df.columns:
         raise ValueError(f"La columna '{text_column}' no existe en el Excel")
     
-    texts_list = [{"texto": str(text)} for text in df[text_column].fillna("")]
+    texts_list = [{"textos": str(text)} for text in df[text_column].fillna("")]
     
-    return {
-        "textos": texts_list
-    }
+    return texts_list

@@ -27,8 +27,10 @@ def make_predictions(df: pd.DataFrame):
         X = df["textos"]
 
         # Predecimos
+        print("Inciar Predicciones")
         predictions = model.predict(X)
         probs = model.predict_proba(X)
+        print("Predicciones realizadas")
 
         # Extraemos el clasificador final
         final_model = model.named_steps["modelo"]

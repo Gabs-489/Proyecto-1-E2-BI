@@ -46,6 +46,14 @@
                 {% endfor %}
             </div>
         {% endif %}
+        
+        {% if messages %}
+            {% for message in messages %}
+            <script>
+                alert("{{ message|escapejs }}");
+            </script>
+            {% endfor %}
+        {% endif %}
 
         <div class="btn-group">
         <button type="button" class="btn" onclick="showOption('csv')">Agrega CSV</button>

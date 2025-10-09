@@ -1,5 +1,6 @@
 import csv
 from django.shortcuts import render
+from django.contrib import messages
 from django.http import HttpResponse
 
 from analysts.services.retrain import retrain_model
@@ -16,16 +17,19 @@ def predict(request):
     if request.method == 'POST':
         form = PredictForm(request.POST, request.FILES)
         if form.is_valid():
-            result = predict_opinion(
-                csv_file=form.cleaned_data.get('csv_file'),
-                xlsx_file=form.cleaned_data.get('xlsx_file'),
-                text_input=form.cleaned_data.get('text_input')
-            )
+            try:
+                result = predict_opinion(
+                    csv_file=form.cleaned_data.get('csv_file'),
+                    xlsx_file=form.cleaned_data.get('xlsx_file'),
+                    text_input=form.cleaned_data.get('text_input')
+                )
 
-            if isinstance(result, str) and "Error" not in result:
-                request.session['resultado_prediccion'] = result
-                return redirect('results_predict')  
-    else:
+                if isinstance(result, str) and "Error" not in result:
+                    request.session['resultado_prediccion'] = result
+                    return redirect('results_predict')  
+            except Exception as e:
+                messages.error(request, str(e))
+    else:   
         form = PredictForm()
     return render(request, 'predict.html', {'form': form, 'result': result})
 
@@ -53,16 +57,19 @@ def resultado_pred(request):
 def retrain(request):
     result = None
     if request.method == 'POST':
-        form = PredictFormRe(request.POST, request.FILES)
-        if form.is_valid():
-            result = retrain_model(
-                csv_file=form.cleaned_data.get('csv_file'),
-                xlsx_file=form.cleaned_data.get('xlsx_file')
-            )
+        try:
+            form = PredictFormRe(request.POST, request.FILES)
+            if form.is_valid():
+                result = retrain_model(
+                    csv_file=form.cleaned_data.get('csv_file'),
+                    xlsx_file=form.cleaned_data.get('xlsx_file')
+                )
 
-            if isinstance(result, str) and "Error" not in result:
-                request.session['resultado_retrain'] = result
-                return redirect('results_retrain')  
+                if isinstance(result, str) and "Error" not in result:
+                    request.session['resultado_retrain'] = result
+                    return redirect('results_retrain') 
+        except Exception as e:
+            messages.error(request, str(e)) 
     else:
         form = PredictFormRe()
     return render(request, 'retrain.html', {'form': form, 'result': result})
