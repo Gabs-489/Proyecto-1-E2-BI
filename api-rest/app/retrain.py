@@ -1,10 +1,16 @@
 import joblib
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, precision_score, recall_score, f1_score
+import spacy
+import nltk
+from nltk.tokenize import word_tokenize
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.feature_extraction.text import TfidfVectorizer
+import pandas as pd
+
+nltk.download('punkt')
+
 
 # El modelo se asignará desde main.py
 model = None
