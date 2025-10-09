@@ -1,0 +1,60 @@
+<!-- core/templates/home.html -->
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to My Site</title>
+    <link rel="stylesheet" href="{% static '/style.css' %}">
+</head>
+<body>
+     <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="navbar-brand">ODS Predictor</a>
+            <div class="navbar-links">
+                <a href="{% url 'home' %}">Inicio</a>
+                <a href="{% url 'predict' %}">Predecir</a>
+                <a href="{% url 'retrain' %}">Reentrenar</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <h1>Resultados de la Predicción</h1>
+
+    {% if results %}
+    <div style="display: flex; flex-direction: column; align-items: center;">
+        <a href="?download=csv" class="btn btn-primary" style="margin-top:10px; width: 150px;">Descargar CSV</a>
+        
+        <table border="1" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th>Texto</th>
+                    <th>ODS Predicho</th>
+                    <th>Confianza (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td style="white-space: normal; word-wrap: break-word; max-width: 300px;">{{ r.text }}</td>
+                    <td>{{ r.ods }}</td>
+                    <td>{{ r.confidence|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+    {% else %}
+        <p>No hay resultados disponibles.</p>
+    {% endif %}
+    </div>
+</body>
+</html>
+
+
+

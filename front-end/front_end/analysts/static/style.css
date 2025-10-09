@@ -39,9 +39,8 @@ body {
 }
 
 .description-label {
-    font-size: 20px;
-    color: red;
-    background-color: yellow;
+    font-size: 12px;
+    color: rgb(133, 0, 0);
 }
 .bold-label {
     font-weight: bold;

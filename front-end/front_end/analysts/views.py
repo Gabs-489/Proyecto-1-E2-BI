@@ -1,5 +1,9 @@
+import csv
 from django.shortcuts import render
-from .forms import PredictForm
+from django.http import HttpResponse
+
+from analysts.services.retrain import retrain_model
+from .forms import PredictForm, PredictFormRe
 from .services.predictor import predict_opinion
 
 
@@ -17,10 +21,54 @@ def predict(request):
                 xlsx_file=form.cleaned_data.get('xlsx_file'),
                 text_input=form.cleaned_data.get('text_input')
             )
+
+            if isinstance(result, str) and "Error" not in result:
+                request.session['resultado_prediccion'] = result
+                return redirect('results_predict')  
     else:
         form = PredictForm()
     return render(request, 'predict.html', {'form': form, 'result': result})
 
 
+RESULTS = [
+    {'text': 'La educación es clave para el desarrollo.', 'ods': 'ODS 4', 'confidence': 92.5},
+    {'text': 'Necesitamos energía limpia y accesible.', 'ods': 'ODS 7', 'confidence': 87.3},
+    {'text': 'Reducir la pobreza extrema es urgente.', 'ods': 'ODS 1', 'confidence': 94.1},
+]
+
+def resultado_pred(request):
+    results = request.session.get('resultado_prediccion', [])
+
+    if request.GET.get('download') == 'csv':
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename="predicciones.csv"'
+        writer = csv.writer(response)
+        writer.writerow(['Texto', 'ODS Predicho', 'Confianza (%)'])
+        for row in RESULTS:
+            writer.writerow([row['text'], row['ods'], row['confidence']])
+        return response
+
+    return render(request, 'results_pred.html', {'results': RESULTS})
+
 def retrain(request):
-    return render(request, 'retrain.html')
+    result = None
+    if request.method == 'POST':
+        form = PredictFormRe(request.POST, request.FILES)
+        if form.is_valid():
+            result = retrain_model(
+                css_file=form.cleaned_data.get('css_file'),
+                xlsx_file=form.cleaned_data.get('xlsx_file')
+            )
+
+            if isinstance(result, str) and "Error" not in result:
+                request.session['resultado_retrain'] = result
+                return redirect('results_retrain')  
+    else:
+        form = PredictFormRe()
+    return render(request, 'retrain.html', {'form': form, 'result': result})
+
+
+
+def resultado_retrain(request):
+    resultado = request.session.get('resultado_prediccion', 'Sin resultado')
+    return render(request, 'resultado_retrain.html', {'resultado': resultado})
