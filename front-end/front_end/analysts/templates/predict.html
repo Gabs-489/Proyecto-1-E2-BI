@@ -13,7 +13,7 @@
             });
 
             // Show only the selected one
-            document.getElementById(option + '-option').style.display = 'block';
+            document.getElementById(option + '-option').style.display = 'flex';
         }
     </script>
 </head>
@@ -53,19 +53,22 @@
         <button type="button" class="btn" onclick="showOption('text')">Ingresa Opinión</button>
         </div>
 
-        <div id="css-option" class="option-field" style="display:none; padding-top: 30px;">
+        <div id="css-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
             <label class="bold-label">Ingrese el archivo CSV:</label>
+            <label class="description-label">!Importante: la columna se debe llamar textos.</label>
 
             <input type="file" name="csv_file" accept=".css"><br><br>
         </div>
 
-        <div id="xlsx-option" class="option-field" style="display:none; padding-top: 30px;">
+        <div id="xlsx-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
             <label class="bold-label">Ingrese el archivo xlsx:</label>
+            <label class="description-label">!Importante: la columna se debe llamar textos.</label>
             <input type="file" name="xlsx_file" accept=".xlsx"><br><br>
         </div>
 
-        <div id="text-option" class="option-field" style="display:none; padding-top: 30px;">
-            <textarea name="text_input" rows="5" cols="60" placeholder="Ingrese la opinión aquí..."></textarea><br><br>
+        <div id="text-option" class="option-field" style="display:none; padding-top: 30px; flex-direction:column; gap:5px; align-items: center; justify-content: center;">
+            <label class="bold-label">Ingrese los comentarios separados por enter:</label>
+            <textarea style="width: 400px;" name="text_input" rows="5" cols="60" placeholder="Ingrese la opinión aquí..."></textarea><br><br>
         </div>
 
         <button type="submit" class="btnSend">Predecir</button>

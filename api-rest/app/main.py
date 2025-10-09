@@ -1,6 +1,6 @@
 import os
 import joblib
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from typing import List
 import pandas as pd
 from pydantic import BaseModel
@@ -33,10 +33,21 @@ class TrainingInput(Input):
 
 
 @app.post("/predict")
-def predict(instances: List[Input]):
-    df = pd.DataFrame([i.model_dump() for i in instances])
-    pred = make_predictions(df)
-    return pred
+def predict(request: List[Input]):
+    try:    
+        texts_list = [item.text for item in request.texts]
+
+        df = pd.DataFrame({"text": texts_list})
+    
+        predictions = make_predictions(df)
+
+        return {
+            "predictions": predictions,
+            "total": len(predictions)
+        }
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/retrain")

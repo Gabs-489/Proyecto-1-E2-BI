@@ -37,9 +37,17 @@ body {
 .btnSend:hover {
     background-color: #d25e06;
 }
+
+.description-label {
+    font-size: 20px;
+    color: red;
+    background-color: yellow;
+}
 .bold-label {
     font-weight: bold;
-}.warning {
+}
+
+.warning {
     background-color: #fff3cd;
     color: #856404;
     border: 1px solid #ffeeba;
