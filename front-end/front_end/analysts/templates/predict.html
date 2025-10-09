@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ODS Predictor de Opiniones </title>
+    <link rel="stylesheet" href="{% static '/style.css' %}">
+    <script>
+
+        function showOption(option) {
+            document.querySelectorAll('.option-field').forEach(div => {
+            div.style.display = 'none';
+            });
+
+            // Show only the selected one
+            document.getElementById(option + '-option').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="navbar-brand">ODS Predictor</a>
+            <div class="navbar-links">
+                <a href="{% url 'home' %}">Inicio</a>
+                <a href="{% url 'predict' %}">Predecir</a>
+                <a href="{% url 'retrain' %}">Reentrenar</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <h1>Predictor de opinión de ODS's</h1>
+    <p class="description">
+        Aquí puedes predecir a qué Objetivo de Desarrollo Sostenible (ODS) pertenece una opinión.
+    </p>
+
+    <div id="upload-options" class="upload-options" style="display: block; padding-top: 5px;">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="warning">
+                {% for error in form.non_field_errors %}
+                    ⚠️ {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="btn-group">
+        <button type="button" class="btn" onclick="showOption('css')">Agrega CSS</button>
+        <button type="button" class="btn" onclick="showOption('xlsx')">Agrega XLSX</button>
+        <button type="button" class="btn" onclick="showOption('text')">Ingresa Opinión</button>
+        </div>
+
+        <div id="css-option" class="option-field" style="display:none; padding-top: 30px;">
+            <label class="bold-label">Ingrese el archivo CSV:</label>
+
+            <input type="file" name="csv_file" accept=".css"><br><br>
+        </div>
+
+        <div id="xlsx-option" class="option-field" style="display:none; padding-top: 30px;">
+            <label class="bold-label">Ingrese el archivo xlsx:</label>
+            <input type="file" name="xlsx_file" accept=".xlsx"><br><br>
+        </div>
+
+        <div id="text-option" class="option-field" style="display:none; padding-top: 30px;">
+            <textarea name="text_input" rows="5" cols="60" placeholder="Ingrese la opinión aquí..."></textarea><br><br>
+        </div>
+
+        <button type="submit" class="btnSend">Predecir</button>
+
+    </form>
+    </div>
+
+
+</body>
+</html>

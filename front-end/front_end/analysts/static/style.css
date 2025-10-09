@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    text-align: center;
+}   
+.description {
+    margin-bottom: 30px;
+    font-size: 1.2em;
+}
+.upload-options {
+    display: none;
+    margin-top: 20px;
+}
+.btn {
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: transparent;
+    border: 2px solid #e07e33;
+    color: #e07e33;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn:hover {
+    background-color: rgba(238, 238, 238, 0.657);
+    border: 2px solid #c65e0e;
+
+}
+.btnSend {
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: #e07e33;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btnSend:hover {
+    background-color: #d25e06;
+}
+.bold-label {
+    font-weight: bold;
+}.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+}.navbar {
+    background-color: #fff;
+    border-bottom: 2px solid #e07e33;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #e07e33;
+    text-decoration: none;
+    font-size: 1.2em;
+}
+
+.navbar-links a {
+    margin-left: 20px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: #e07e33;
+}
