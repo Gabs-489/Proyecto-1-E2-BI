@@ -1,3 +1,4 @@
+import os
 import joblib
 from fastapi import FastAPI
 from typing import List
@@ -9,9 +10,16 @@ from app.retrain import retrain_model
 app = FastAPI()
 
 #Install: pip install fastapi[all] uvicorn
-#TO run app:  uvicorn main:app --reload
+#TO run app:  uvicorn app.main:app --reload --port 8001
 
-model = joblib.load("modelo_proyecto.joblib")
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo_proyecto.joblib")
+
+try:
+    model = joblib.load(MODEL_PATH)
+except FileNotFoundError:
+    model = None
+    print("Advertencia: El modelo 'modelo_proyecto.joblib' no se encontró.")
+    
 
 # Asignar el modelo global a los módulos predict y retrain
 predict.model = model
