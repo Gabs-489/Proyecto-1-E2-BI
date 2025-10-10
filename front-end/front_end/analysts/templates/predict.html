@@ -20,7 +20,7 @@
 <body>
      <nav class="navbar">
         <div class="navbar-container">
-            <a href="{% url 'home' %}" class="navbar-brand">ODS Predictor</a>
+            <a href="{% url 'home' %}" class="navbar-brand">Analizador de ODS</a>
             <div class="navbar-links">
                 <a href="{% url 'home' %}">Inicio</a>
                 <a href="{% url 'predict' %}">Predecir</a>
@@ -28,6 +28,7 @@
             </div>
         </div>
     </nav>
+    <div style="margin-top: 8%; display: flex; flex-direction: column; justify-content: center; align-items: center; "></div>
 
 
     <h1>Predictor de opinión de ODS's</h1>
@@ -101,7 +102,8 @@
             {% endif %}
         </div>
     {% endif %}
-
+    
+    </div>
 
 </body>
 </html>
