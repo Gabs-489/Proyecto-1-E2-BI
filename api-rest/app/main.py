@@ -1,5 +1,5 @@
-import dill
-import sklearn
+
+import joblib
 from fastapi import FastAPI, HTTPException
 from typing import List
 import pandas as pd
@@ -17,13 +17,10 @@ app = FastAPI()
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo_proyecto.dill")
 
-temp = pathlib.PosixPath
-pathlib.PosixPath = pathlib.WindowsPath
+# Cargar el modelo al iniciar la aplicación
 
 try:
-    with open(MODEL_PATH, "rb") as f:
-        model = dill.load(f)
-    pathlib.PosixPath = temp
+    model = joblib.load("modelo.joblib")
 
 except FileNotFoundError:
     model = None
