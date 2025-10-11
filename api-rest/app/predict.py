@@ -29,7 +29,7 @@ def make_predictions(df: pd.DataFrame):
     if shared.model is None:
         raise ValueError("El modelo no ha sido cargado aún.")
 
-    print("📥 DataFrame recibido en make_predictions:\n", df)
+    print("DataFrame recibido en make_predictions:\n", df)
 
     X = df["textos"]
     print("📝 Textos para predecir:", X.tolist())
@@ -38,11 +38,11 @@ def make_predictions(df: pd.DataFrame):
 
         # Paso 6: Predicción
         predictions = shared.model.predict(df[["textos"]])
-        print("🎯 Predicciones:", predictions.tolist())
+
 
         # Paso 7: Probabilidades
         probs = shared.model.predict_proba(df[["textos"]])
-        print("📈 Probabilidades:", probs.tolist())
+    
 
         # Paso 8: Probabilidad de la clase predicha
         indices = [list(shared.model.classes_).index(c) for c in predictions]
@@ -53,12 +53,12 @@ def make_predictions(df: pd.DataFrame):
             "prediccion": predictions,
             "probabilidad": probs_predicha
         })
-        print("✅ Resultados finales:\n", resultados)
+        print("Resultados finales:\n", resultados)
 
         return resultados.to_dict(orient="records")
 
     except Exception as e:
         import traceback
-        print("❌ Error durante la predicción:")
+        print("Error durante la predicción:")
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error en make_predictions(): {str(e)}")
