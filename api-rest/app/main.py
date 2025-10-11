@@ -1,5 +1,5 @@
-import dill
-import sklearn
+
+import joblib
 from fastapi import FastAPI, HTTPException
 from typing import List
 import pandas as pd
@@ -15,14 +15,12 @@ app = FastAPI()
 #Install: pip install fastapi[all] uvicorn
 #TO run app:  uvicorn app.main:app --reload --port 8001
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo_proyecto.dill")
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo.joblib")
 
-
+# Cargar el modelo al iniciar la aplicación
 
 try:
-    with open(MODEL_PATH, "rb") as f:
-        model = dill.load(f)
-
+    model = joblib.load(MODEL_PATH)
 
 except FileNotFoundError:
     model = None
