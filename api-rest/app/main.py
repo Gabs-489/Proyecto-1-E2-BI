@@ -1,35 +1,40 @@
 
-import joblib
+import __main__
+import cloudpickle
 from fastapi import FastAPI, HTTPException
 from typing import List
 import pandas as pd
 from pydantic import BaseModel
-from app import predict, retrain  
+import os
+import app 
+from app import shared
 from app.predict import make_predictions
 from app.retrain import retrain_model
-from app.preprocesador import Preprocesador
-import pathlib
-import os
+
+
+
 
 app = FastAPI()
 #Install: pip install fastapi[all] uvicorn
 #TO run app:  uvicorn app.main:app --reload --port 8001
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo.joblib")
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "pipeline.cloudpkl")
 
 # Cargar el modelo al iniciar la aplicación
 
 try:
-    model = joblib.load(MODEL_PATH)
+    print("Cargando el modelo desde:", MODEL_PATH)
+    with open(MODEL_PATH, 'rb') as f:
+        shared.model = cloudpickle.load(f)
+        print("Preprocesador cargado:", type(shared.model.named_steps["preprocesador"]))
 
+    print("Modelo cargado correctamente:", type(shared.model))
 except FileNotFoundError:
-    model = None
-    print("Advertencia: El modelo 'modelo_proyecto.dill' no se encontró.")
-    
+    shared.model = None
+    print("Advertencia: El modelo 'pipeline.cloudpkl' no se encontró.")
 
-# Asignar el modelo global a los módulos predict y retrain
-predict.model = model
-retrain.model = model
+
+
 
 class Input (BaseModel):
     textos: str
