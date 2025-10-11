@@ -1,6 +1,6 @@
 
 import __main__
-import cloudpickle
+import platform
 from fastapi import FastAPI, HTTPException
 from typing import List
 import pandas as pd
@@ -17,6 +17,13 @@ from app.retrain import retrain_model
 app = FastAPI()
 #Install: pip install fastapi[all] uvicorn
 #TO run app:  uvicorn app.main:app --reload --port 8001
+
+if platform.system() == 'Windows':
+    # Reemplazar PosixPath con WindowsPath
+    import pathlib
+    pathlib.PosixPath = pathlib.WindowsPath
+
+import cloudpickle
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "pipeline.cloudpkl")
 
