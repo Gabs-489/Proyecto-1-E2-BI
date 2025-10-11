@@ -17,13 +17,12 @@ app = FastAPI()
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "modelo_proyecto.dill")
 
-temp = pathlib.PosixPath
-pathlib.PosixPath = pathlib.WindowsPath
+
 
 try:
     with open(MODEL_PATH, "rb") as f:
         model = dill.load(f)
-    pathlib.PosixPath = temp
+
 
 except FileNotFoundError:
     model = None

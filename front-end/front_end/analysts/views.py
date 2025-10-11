@@ -74,8 +74,35 @@ def retrain(request):
         form = PredictFormRe()
     return render(request, 'retrain.html', {'form': form, 'result': result})
 
-
+RESULTADO= [
+    {'1': {'precision': 1.0, 'recall': 0.5, 'f1score': 0.6666666666666666, 'support': 4.0}, 
+     '3': {'precision': 1.0, 'recall': 1.0, 'f1score': 1.0, 'support': 7.0}, 
+     '4': {'precision': 0.8181818181818182, 'recall': 1.0, 'f1score': 0.9, 'support': 9.0}, 
+     'accuracy': 0.9, 
+     'macro avg': {'precision': 0.9393939393939394, 'recall': 0.8333333333333334, 'f1score': 0.8555555555555555, 'support': 20.0}, 
+     'weighted avg': {'precision': 0.9181818181818182, 'recall': 0.9, 'f1score': 0.8883333333333333, 'support':20.0}}
+]
 
 def resultado_retrain(request):
     resultado = request.session.get('resultado_prediccion', 'Sin resultado')
+    if request.GET.get('download') == 'csv':
+        resultado = RESULTADO[0]
+        response = HttpResponse(content_type='text/csv')
+        response['Content-Disposition'] = 'attachment; filename="metricas_retrain.csv"'
+        writer = csv.writer(response)
+        writer.writerow(['Etiqueta', 'Precisión', 'Recall', 'F1-Score', 'Soporte'])
+
+        for label, valores in resultado.items():
+            if label == 'accuracy':
+                writer.writerow(['Accuracy', '', '', '', f"{valores:.2f}"])
+            else:
+                writer.writerow([
+                    label,
+                    f"{valores['precision']:.2f}",
+                    f"{valores['recall']:.2f}",
+                    f"{valores['f1score']:.2f}",
+                    f"{valores['support']:.0f}"
+                ])
+        return response
+    resultado = RESULTADO[0]
     return render(request, 'resultado_retrain.html', {'resultado': resultado})

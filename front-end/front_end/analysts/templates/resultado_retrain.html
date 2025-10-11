@@ -1,0 +1,74 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to My Site</title>
+    <link rel="stylesheet" href="{% static '/style.css' %}">
+</head>
+<body>
+     <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="navbar-brand">Analizador de ODS</a>
+            <div class="navbar-links">
+                <a href="{% url 'home' %}">Inicio</a>
+                <a href="{% url 'predict' %}">Predecir</a>
+                <a href="{% url 'retrain' %}">Reentrenar</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <h1>Resultados del Reentreno del modelo</h1>
+
+    {% if resultado %}
+    <div style="display: flex; flex-direction: column; align-items: center;">
+        <a href="?download=csv" class="btn btn-primary" style="margin-top:10px; width: 150px;">Descargar CSV</a>
+
+        <div style="padding: 10px;"></div>
+        
+        <table class="table table-bordered table-hover table-striped align-middle text-center mb-0"  style="border-spacing: 0 8px; border-collapse: separate;">
+            <thead class="table-primary">
+                <tr>
+                    <th scope="col" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px;" class="px-4 py-3">Etiqueta</th>
+                    <th scope="col"  class="px-4 py-3">Precisión</th>
+                    <th scope="col"  class="px-4 py-3">Recall</th>
+                    <th scope="col"  class="px-4 py-3">F1-Score</th>
+                    <th scope="col" style="border-top-right-radius: 5px; border-bottom-right-radius: 5px;" class="px-4 py-3">Support</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for label, values in resultado.items %}
+                    {% if label != 'accuracy' %}
+                    <tr class="table-row">
+                        <td>{{ label }}</td>
+                        <td>{{ values.precision|floatformat:2 }}</td>
+                        <td>{{ values.recall|floatformat:2 }}</td>
+                        <td>{{ values.f1score|floatformat:2 }}</td>
+                        <td>{{ values.support|floatformat:0 }}</td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+                <tr class="table-row">
+                    <td><strong>Accuracy</strong></td>
+                    <td colspan="4">{{ resultado.accuracy|floatformat:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </table>
+
+
+    </div>
+
+
+    {% else %}
+        <p>No hay resultados disponibles.</p>
+    {% endif %}
+    </div>
+</body>
+</html>
+
+
+
