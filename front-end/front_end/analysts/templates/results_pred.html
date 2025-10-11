@@ -41,10 +41,10 @@
                 {% for r in results %}
                 <tr class="table-row">
                     <td class="text-start" style="white-space: normal; word-wrap: break-word; max-width: 350px;">
-                        {{ r.text }}
+                        {{ r.texto }}
                     </td>
-                    <td><span class="badge bg-primary">{{ r.ods }}</span></td>
-                    <td><strong>{{ r.confidence|floatformat:2 }}</strong></td>
+                    <td><span class="badge bg-primary">{{ r.prediccion }}</span></td>
+                    <td><strong>{{ r.probabilidad|floatformat:2 }}</strong></td>
                 </tr>
                 {% endfor %}
             </tbody>

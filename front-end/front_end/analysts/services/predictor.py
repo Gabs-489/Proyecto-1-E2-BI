@@ -26,7 +26,7 @@ def predict_opinion(csv_file=None, xlsx_file=None, text_input=None):
             BACKEND_URL, 
             json=datos, 
             headers=headers,
-            timeout=60
+            timeout=200
         )
         
         

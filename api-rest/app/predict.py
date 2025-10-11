@@ -29,7 +29,6 @@ def make_predictions(df: pd.DataFrame):
     if shared.model is None:
         raise ValueError("El modelo no ha sido cargado aún.")
 
-    print("DataFrame recibido en make_predictions:\n", df)
 
     X = df["textos"]
     print("📝 Textos para predecir:", X.tolist())

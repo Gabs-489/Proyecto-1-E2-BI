@@ -23,10 +23,11 @@ def predict(request):
                     xlsx_file=form.cleaned_data.get('xlsx_file'),
                     text_input=form.cleaned_data.get('text_input')
                 )
-
-                if isinstance(result, str) and "Error" not in result:
+                print("El resultado \n", result)
+                if isinstance(result, (list, dict)) or (isinstance(result, str) and "Error" not in result):
+                    print("Identifica instancia")
                     request.session['resultado_prediccion'] = result
-                    return redirect('results_predict')  
+                    return redirect('results_predict')
             except Exception as e:
                 messages.error(request, str(e))
     else:   
@@ -65,9 +66,11 @@ def retrain(request):
                     xlsx_file=form.cleaned_data.get('xlsx_file')
                 )
 
-                if isinstance(result, str) and "Error" not in result:
+                if isinstance(result, (list, dict)) or (isinstance(result, str) and "Error" not in result):
+                    print("El resultado \n", result)
                     request.session['resultado_retrain'] = result
-                    return redirect('results_retrain') 
+                    return redirect('results_retrain')
+
         except Exception as e:
             messages.error(request, str(e)) 
     else:

@@ -55,9 +55,7 @@ def predict(request: List[Input]):
     try:    
         print("Request recibida:", request) 
         texts_list = [item.textos for item in request]
-        print("Lista de textos:", texts_list)
         df = pd.DataFrame({"textos": texts_list})
-        print("DataFrame generado:\n", df)
         predictions = make_predictions(df)
         print("Predicciones generadas:\n", predictions)
         return {
