@@ -1,53 +1,40 @@
-
-
-import numpy as np
-
+import joblib
 import pandas as pd
-from fastapi import HTTPException
-
-from app import shared
-
+from sklearn.base import BaseEstimator, TransformerMixin
+import numpy as np
+import spacy
 import nltk
-# Punkt permite separar un texto en frases.
+from nltk.tokenize import word_tokenize
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.feature_extraction.text import TfidfVectorizer
+import pandas as pd
+
 nltk.download('punkt')
-nltk.download('punkt_tab')
 
 
 
 
-# El shared.modelo se asignará dinámicamente desde main.py
-
+# El modelo se asignará dinámicamente desde main.py
+model = None
 
 def make_predictions(df: pd.DataFrame):
-    if shared.model is None:
+    if model is None:
         raise ValueError("El modelo no ha sido cargado aún.")
-
-    print("DataFrame recibido en make_predictions:\n", df)
-
-    X = df["textos"]
-    print("Textos para predecir:", X.tolist())
-
     try:
-        print("Iniciar Predicciones")
-        predictions = shared.model.predict(X)
-        print("Predicciones obtenidas:", predictions)
-    except Exception as e:
-        import traceback
-        print("Error en predict():")
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Error en predict(): {str(e)}")
+        print("DataFrame recibido en make_predictions:\n", df)
 
-    try:
-        probs = shared.model.predict_proba(X)
-        print("Probabilidades obtenidas:", probs)
-    except Exception as e:
-        import traceback
-        print("Error en predict_proba():")
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Error en predict_proba(): {str(e)}")
+        # Pasamos la columna 'textos' como Series al pipeline
+        X = df["textos"]
 
-    try:
-        final_model = shared.model.named_steps["modelo"]
+        # Predecimos
+        print("Inciar Predicciones")
+        predictions = model.predict(X)
+        probs = model.predict_proba(X)
+        print("Predicciones realizadas")
+
+        # Extraemos el clasificador final
+        final_model = model.named_steps["modelo"]
+
         indices = [list(final_model.classes_).index(c) for c in predictions]
         probs_predicha = probs[np.arange(len(predictions)), indices]
 
@@ -58,9 +45,8 @@ def make_predictions(df: pd.DataFrame):
         })
         print("Predicciones finales:\n", resultados)
 
-        return resultados.to_dict(orient="records")
+
+        return resultados
     except Exception as e:
-        import traceback
-        print("Error al construir resultados:")
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"Error al construir resultados: {str(e)}")
+        print("Error en make_predictions:", e)
+        raise
