@@ -17,24 +17,21 @@ def retrain_model(csv_file=None, xlsx_file=None):
         headers = {
             "Content-Type": "application/json"
         }
-        print(datos)
         
         response = requests.post(
             BACKEND_URL, 
             json=datos, 
             headers=headers,
-            timeout=60
+            timeout=200
         )
         
         
         if response.status_code == 200:
-            return response.json().get("predictions", "Sin resultado")
+            return response.json()
         else:
-            print("Error 1")
             return f"Error en el backend: {response.status_code}"
     
     except requests.exceptions.RequestException as e:
-        print("Error 2")
         return f"Error de conexión: {e}"
 
 def generate_body_from_csv(csv_file, text_column="textos", label_column="labels"):

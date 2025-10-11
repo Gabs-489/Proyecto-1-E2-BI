@@ -20,7 +20,6 @@ def predict_opinion(csv_file=None, xlsx_file=None, text_input=None):
         headers = {
             "Content-Type": "application/json"
         }
-        print(datos)
         
         response = requests.post(
             BACKEND_URL, 
@@ -33,11 +32,9 @@ def predict_opinion(csv_file=None, xlsx_file=None, text_input=None):
         if response.status_code == 200:
             return response.json().get("predictions", "Sin resultado")
         else:
-            print("Error 1")
             return f"Error en el backend: {response.status_code}"
     
     except requests.exceptions.RequestException as e:
-        print("Error 2")
         return f"Error de conexión: {e}"
 
 

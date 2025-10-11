@@ -1,5 +1,5 @@
 import csv
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.contrib import messages
 from django.http import HttpResponse
 
@@ -23,9 +23,7 @@ def predict(request):
                     xlsx_file=form.cleaned_data.get('xlsx_file'),
                     text_input=form.cleaned_data.get('text_input')
                 )
-                print("El resultado \n", result)
                 if isinstance(result, (list, dict)) or (isinstance(result, str) and "Error" not in result):
-                    print("Identifica instancia")
                     request.session['resultado_prediccion'] = result
                     return redirect('results_predict')
             except Exception as e:
@@ -35,11 +33,6 @@ def predict(request):
     return render(request, 'predict.html', {'form': form, 'result': result})
 
 
-RESULTS = [
-    {'text': 'La educación es clave para el desarrollo.', 'ods': 'ODS 4', 'confidence': 92.5},
-    {'text': 'Necesitamos energía limpia y accesible.', 'ods': 'ODS 7', 'confidence': 87.3},
-    {'text': 'Reducir la pobreza extrema es urgente.', 'ods': 'ODS 1', 'confidence': 94.1},
-]
 
 def resultado_pred(request):
     results = request.session.get('resultado_prediccion', [])
@@ -49,11 +42,11 @@ def resultado_pred(request):
         response['Content-Disposition'] = 'attachment; filename="predicciones.csv"'
         writer = csv.writer(response)
         writer.writerow(['Texto', 'ODS Predicho', 'Confianza (%)'])
-        for row in RESULTS:
-            writer.writerow([row['text'], row['ods'], row['confidence']])
+        for row in results:
+            writer.writerow([row['texto'], row['prediccion'], row['probabilidad']])
         return response
 
-    return render(request, 'results_pred.html', {'results': RESULTS})
+    return render(request, 'results_pred.html', {'results': results})
 
 def retrain(request):
     result = None
@@ -65,9 +58,7 @@ def retrain(request):
                     csv_file=form.cleaned_data.get('csv_file'),
                     xlsx_file=form.cleaned_data.get('xlsx_file')
                 )
-
                 if isinstance(result, (list, dict)) or (isinstance(result, str) and "Error" not in result):
-                    print("El resultado \n", result)
                     request.session['resultado_retrain'] = result
                     return redirect('results_retrain')
 
@@ -77,19 +68,11 @@ def retrain(request):
         form = PredictFormRe()
     return render(request, 'retrain.html', {'form': form, 'result': result})
 
-RESULTADO= [
-    {'1': {'precision': 1.0, 'recall': 0.5, 'f1score': 0.6666666666666666, 'support': 4.0}, 
-     '3': {'precision': 1.0, 'recall': 1.0, 'f1score': 1.0, 'support': 7.0}, 
-     '4': {'precision': 0.8181818181818182, 'recall': 1.0, 'f1score': 0.9, 'support': 9.0}, 
-     'accuracy': 0.9, 
-     'macro avg': {'precision': 0.9393939393939394, 'recall': 0.8333333333333334, 'f1score': 0.8555555555555555, 'support': 20.0}, 
-     'weighted avg': {'precision': 0.9181818181818182, 'recall': 0.9, 'f1score': 0.8883333333333333, 'support':20.0}}
-]
 
 def resultado_retrain(request):
-    resultado = request.session.get('resultado_prediccion', 'Sin resultado')
+    resultado = request.session.get('resultado_retrain', [])
     if request.GET.get('download') == 'csv':
-        resultado = RESULTADO[0]
+        resultado = resultado[0]
         response = HttpResponse(content_type='text/csv')
         response['Content-Disposition'] = 'attachment; filename="metricas_retrain.csv"'
         writer = csv.writer(response)
@@ -107,5 +90,5 @@ def resultado_retrain(request):
                     f"{valores['support']:.0f}"
                 ])
         return response
-    resultado = RESULTADO[0]
+    resultado = resultado[0]
     return render(request, 'resultado_retrain.html', {'resultado': resultado})

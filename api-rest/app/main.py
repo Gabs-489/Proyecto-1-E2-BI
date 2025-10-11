@@ -70,6 +70,18 @@ def predict(request: List[Input]):
 @app.post("/retrain")
 def retrain(instances: List[TrainingInput]):
     df = pd.DataFrame([i.model_dump() for i in instances])
-    print(df)
+
     retrain = retrain_model(df)
-    return retrain
+    print(retrain)
+    metrics = retrain['metrics']
+    print("Metricas:" ,metrics)
+
+    for key, value in metrics.items():
+        if isinstance(value, dict) and 'f1-score' in value:
+            value['f1score'] = value.pop('f1-score')
+
+    # Resultado final
+    print("Metricas2:" ,metrics)
+
+    result = [metrics]
+    return result
