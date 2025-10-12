@@ -1,7 +1,10 @@
 import pandas as pd
 import requests
 
-BACKEND_URL = "http://127.0.0.1:8001/retrain" 
+from front_end import settings
+
+backend_url = settings.BACKEND_URL
+BACKEND_URL = backend_url + "/retrain" 
 
 def retrain_model(csv_file=None, xlsx_file=None):
     try:

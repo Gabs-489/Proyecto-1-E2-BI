@@ -1,0 +1,25 @@
+# Imagen base
+FROM python:3.11-slim
+
+# Directorio de trabajo
+WORKDIR /app
+
+# Copiamos el proyecto
+COPY . /app
+
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalamos dependencias
+RUN pip install --upgrade pip \
+    && pip install -r requirements.txt
+
+RUN python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+
+# Exponemos el puerto
+EXPOSE 8001
+
+# Comando para ejecutar FastAPI con uvicorn
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

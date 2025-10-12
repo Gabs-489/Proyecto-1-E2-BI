@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-55o21nssq-%454t%eq+sg2dhz8#ju=%1@t#qk3b3or1wa5r2!&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -111,6 +111,17 @@ USE_I18N = True
 
 USE_TZ = True
 
+import os
+
+# Leer la URL del backend desde variable de entorno
+BACKEND_URL = os.environ.get('BACKEND_URL', 'http://127.0.0.1:8001')
+
+
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
