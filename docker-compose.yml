@@ -32,7 +32,8 @@ services:
       - PYTHONUNBUFFERED=1
       - BACKEND_URL=http://backend:8001/
     volumes:
-      - ./front_end:/app 
+      - ./front-end/front_end:/app   
+    command: python manage.py runserver 0.0.0.0:8000
     depends_on:
       backend:
         condition: service_healthy
