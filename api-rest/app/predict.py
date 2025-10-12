@@ -15,11 +15,6 @@ nltk.download('punkt_tab')
 nltk.download('stopwords', quiet=True)
 
 
-import spacy; nlp = spacy.load('es_core_news_sm')
-
-
-
-
 
 
 # El shared.modelo se asignará dinámicamente desde main.py
