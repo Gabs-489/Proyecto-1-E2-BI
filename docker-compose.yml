@@ -14,12 +14,6 @@ services:
       - ./api-rest:/app  # Para desarrollo con hot-reload
     networks:
       - app-network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
 
   frontend:
     build:
@@ -35,8 +29,7 @@ services:
       - ./front-end/front_end:/app   
     command: python manage.py runserver 0.0.0.0:8000
     depends_on:
-      backend:
-        condition: service_healthy
+      - backend
     networks:
       - app-network
 
