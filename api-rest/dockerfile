@@ -1,5 +1,5 @@
 # Imagen base
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 # Directorio de trabajo
 WORKDIR /app
@@ -8,15 +8,13 @@ WORKDIR /app
 COPY ..
 
 RUN apt-get update && apt-get install -y \
-    gcc \
-    g++ \
+    gcc g++ \
     && rm -rf /var/lib/apt/lists/*
 
-# Instalamos dependencias
 RUN pip install --upgrade pip \
-    && pip install -r requirements.txt
+    && pip install -r requirements.txt \
+    && python -m nltk.downloader punkt
 
-RUN python -c "import nltk; nltk.download('punkt')"
 
 # Exponemos el puerto
 EXPOSE 8001
