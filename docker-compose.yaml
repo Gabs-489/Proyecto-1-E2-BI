@@ -23,7 +23,7 @@ services:
 
   frontend:
     build:
-      context: ./front-end/front-end
+      context: ./front-end/front_end
       dockerfile: Dockerfile
     container_name: django_frontend
     ports:
