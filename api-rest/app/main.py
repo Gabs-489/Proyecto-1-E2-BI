@@ -25,7 +25,8 @@ if platform.system() == 'Windows':
 
 import cloudpickle
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "pipeline.cloudpkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "pipeline.cloudpkl")
 
 # Cargar el modelo al iniciar la aplicación
 
