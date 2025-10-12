@@ -31,9 +31,10 @@ def make_predictions(df: pd.DataFrame):
     try:
 
         # Paso 6: Predicción
+        print("iniciar pred")
         predictions = shared.model.predict(df[["textos"]])
 
-
+        print("iniciar prob")
         # Paso 7: Probabilidades
         probs = shared.model.predict_proba(df[["textos"]])
     
